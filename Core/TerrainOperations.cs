@@ -1,6 +1,7 @@
 ﻿using Logging;
 using System.Collections.Generic;
 using UnityEngine;
+using AdvancedHeightMap.API;
 
 namespace TerrainTools.Core;
 
@@ -204,6 +205,7 @@ internal static class TerrainOperations
             Color newColor = targetColor;    
             newColor.a  = comp.m_paintMask[index.Index].a;
             comp.m_paintMask[index.Index] = newColor;
+            comp.m_snowSettled[index.Index] = resetColor || paintType == TerrainModifier.PaintType.DeepSnow; // snow is only settled if it has been reset
             comp.m_modifiedPaint[index.Index] = !resetColor;
         }
     }
@@ -218,6 +220,10 @@ internal static class TerrainOperations
                 return Heightmap.m_paintMaskCultivated;
             case TerrainModifier.PaintType.Paved:
                 return Heightmap.m_paintMaskPaved;
+            case TerrainModifier.PaintType.DeepSnow:
+                return Heightmap.m_paintMaskDeepSnow;
+            case TerrainModifier.PaintType.ClearVegetation:
+                return Heightmap.m_paintMaskClearVegetation;
             case TerrainModifier.PaintType.Reset:
                 return Heightmap.m_paintMaskNothing;
             default:
