@@ -155,7 +155,7 @@ internal static class TerrainOperations
             deltaH = targetHeight - tileHeight + comp.m_smoothDelta[heightIndex.Index];
             comp.m_smoothDelta[heightIndex.Index] = 0f;
             comp.m_levelDelta[heightIndex.Index] += deltaH;
-            comp.m_levelDelta[heightIndex.Index] = Mathf.Clamp(comp.m_levelDelta[heightIndex.Index], -8f, 8f);
+            comp.m_levelDelta[heightIndex.Index] = Mathf.Clamp(comp.m_levelDelta[heightIndex.Index], AdvancedHeightMapAPI.GetMinHeightChange(), AdvancedHeightMapAPI.GetMaxHeightChange());
             //comp.m_modifiedHeight[heightIndex.Index] = comp.m_levelDelta[heightIndex.Index] != 0f;
             comp.m_modifiedHeight[heightIndex.Index] = true;
         }
