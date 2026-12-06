@@ -5,6 +5,24 @@
 			<th align="center">Notes</th>
 		</tr>
 		<tr>
+			<td align="center">1.6.2</td>
+			<td align="left">
+				<ul>
+					<li>Updated to handle new snow mechanics in Deep North.</li>
+					<li>Added config setting to adjust the effective tool radius when performing a placement check for a terrain operation.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
+			<td align="center">1.6.1</td>
+			<td align="left">
+				<ul>
+					<li>Adds optional integration with AdvancedHeightMap to allow adjustments to the maximum allowed changes to terrain height to apply to all tools from this mod, including the precision tools.</li>
+					<li>Improved the way that placement is checked for terrain tools with an increased radius.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr>
 			<td align="center">1.6.0</td>
 			<td align="left">
 				<ul>

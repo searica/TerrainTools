@@ -2,21 +2,27 @@
 - [More Vanilla Build Prefabs](https://thunderstore.io/c/valheim/p/Searica/More_Vanilla_Build_Prefabs/)
 - [Extra Snap Points Made Easy](https://thunderstore.io/c/valheim/p/Searica/Extra_Snap_Points_Made_Easy/)
 - [AdvancedTerrainModifiers](https://thunderstore.io/c/valheim/p/Searica/AdvancedTerrainModifiers/)
+- [AdvancedHeightMap](https://thunderstore.io/c/valheim/p/Searica/AdvancedHeightMap/)
 - [BuildRestrictionTweaksSync](https://thunderstore.io/c/valheim/p/Searica/BuildRestrictionTweaksSync/)
 - [ToolTweaks](https://thunderstore.io/c/valheim/p/Searica/ToolTweaks/)
 - [MeasureTwice](https://thunderstore.io/c/valheim/p/Searica/MeasureTwice/)
 
 #### Gameplay Mods
+- [AdrenalineTweaks](https://thunderstore.io/c/valheim/p/Searica/AdrenalineTweaks/)
 - [CameraTweaks](https://thunderstore.io/c/valheim/p/Searica/CameraTweaks/)
 - [DodgeShortcut](https://thunderstore.io/c/valheim/p/Searica/DodgeShortcut/)
 - [DiscoveryPins](https://thunderstore.io/c/valheim/p/Searica/DiscoveryPins/)
 - [ExplorersVision](https://thunderstore.io/c/valheim/p/Searica/ExplorersVision/)
+- [FoodTweaks](https://thunderstore.io/c/valheim/p/Searica/FoodTweaks/)
 - [FortifySkillsRedux](https://thunderstore.io/c/valheim/p/Searica/FortifySkillsRedux/)
+- [MagicShieldTweaks](https://thunderstore.io/c/valheim/p/Searica/MagicShieldTweaks/)
 - [ProjectileTweaks](https://thunderstore.io/c/valheim/p/Searica/ProjectileTweaks/)
 - [SkilledCarryWeight](https://thunderstore.io/c/valheim/p/Searica/SkilledCarryWeight/)
 - [SafetyStatus](https://thunderstore.io/c/valheim/p/Searica/SafetyStatus/)
 - [ShowMeTheGoods](https://thunderstore.io/c/valheim/p/Searica/ShowMeTheGoods/)
 - [UnderTheSea](https://thunderstore.io/c/valheim/p/Searica/UnderTheSea/)
+- [QueueEquipChanges](https://thunderstore.io/c/valheim/p/Searica/QueueEquipChanges/)
+- [QuickCart](https://thunderstore.io/c/valheim/p/Searica/QuickCart/)
 - [WatchWhereYouStab](https://thunderstore.io/c/valheim/p/Searica/WatchWhereYouStab/)
 
 #### QoL/Utility Mods
@@ -25,7 +31,6 @@
 #### Networking Mods
 - [NetworkTweaks](https://thunderstore.io/c/valheim/p/Searica/NetworkTweaks/)
 - [OpenSesame](https://thunderstore.io/c/valheim/p/Searica/OpenSesame/)
-
 
 # Contributing
 If you would like to provide suggestions, make feature requests, or reports bugs and compatibility issues you can either open an issue on the Github repository or tag me (@searica) with a message on my discord [Searica's Mods](https://discord.gg/sFmGTBYN6n).
