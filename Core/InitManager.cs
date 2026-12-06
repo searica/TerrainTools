@@ -102,11 +102,14 @@ internal static class InitManager
     /// <summary>
     ///     Updates which tools are enabled/disabled and which items are enabled/disabled.
     /// </summary>
-    internal static void UpdatePlugin()
+    internal static void UpdatePlugin(bool shouldSave = true)
     {
         UpdateTools();
         UpdateShovelRecipe();
-        TerrainTools.Instance.Config.Save();
+        if (shouldSave)
+        {
+            TerrainTools.Instance.Config.Save();
+        }
         TerrainTools.Instance.UpdatePlugin = false;
     }
 
