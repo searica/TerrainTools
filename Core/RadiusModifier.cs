@@ -138,6 +138,7 @@ internal static class RadiusModifier
 
     private static void ApplyModifiedRadius(TerrainOp.Settings modifier)
     {
+        if(modifier == null || modifier.IsPrecisionModifier())
         {
             return;
         }
@@ -320,10 +321,12 @@ internal static class RadiusModifier
             return;
         }
 
-        if (!__instance.m_placementGhost.TryGetComponent(out Piece piece))
+        // Adjust the perimeter that placement is checked along based on config settings, or skip check entirely. 
+        if (TerrainTools.Instance.PlacementCheckRadius == 0.0f)
         {
             return;
         }
+        radius *= TerrainTools.Instance.PlacementCheckRadius;
 
         // Walk around the rim of a circle centered where the terrain op is being placed, that
         // has a radius equal to the area affected by the terrain op. Sample points every ~2m along

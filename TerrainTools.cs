@@ -14,14 +14,15 @@ using System.Collections.Generic;
 using System.Reflection;
 using TerrainTools.Core;
 using TerrainTools.Extensions;
-using LocalizationLoader;
 using TerrainTools.Tools;
 using UnityEngine;
+using AdvancedHeightMap.API;
 
 namespace TerrainTools;
 
 [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
 [BepInDependency(Jotunn.Main.ModGuid, Jotunn.Main.Version)]
+[BepInDependency("Searica.Valheim.AdvancedHeightMap", BepInDependency.DependencyFlags.SoftDependency)]
 [NetworkCompatibility(CompatibilityLevel.VersionCheckOnly, VersionStrictness.Patch)]
 [SynchronizationMode(AdminOnlyStrictness.IfOnServer)]
 internal sealed class TerrainTools : BaseUnityPlugin
@@ -29,7 +30,7 @@ internal sealed class TerrainTools : BaseUnityPlugin
     internal const string Author = "Searica";
     public const string PluginName = "AdvancedTerrainModifiers";
     public const string PluginGUID = $"{Author}.Valheim.TerrainTools";
-    public const string PluginVersion = "1.5.7";
+    public const string PluginVersion = "1.6.2";
 
     public static TerrainTools Instance;
     private static ConfigFileWatcher ConfigFileWatcher;
@@ -59,6 +60,9 @@ internal sealed class TerrainTools : BaseUnityPlugin
     }
 
     #endregion Section Names
+
+    private ConfigEntry<float> placementCheckRadius;
+    internal float PlacementCheckRadius => placementCheckRadius.Value;
 
     #region Tool Configs
 
@@ -138,8 +142,7 @@ internal sealed class TerrainTools : BaseUnityPlugin
         {
             if (UpdatePlugin)
             {
-                InitManager.UpdatePlugin();
-                UpdatePlugin = false;
+                InitManager.UpdatePlugin(shouldSave: false);
             }
         };
 
@@ -148,7 +151,7 @@ internal sealed class TerrainTools : BaseUnityPlugin
         {
             if (UpdatePlugin)
             {
-                InitManager.UpdatePlugin();
+                InitManager.UpdatePlugin(shouldSave: true);
             }
         };
 
@@ -157,8 +160,7 @@ internal sealed class TerrainTools : BaseUnityPlugin
         {
             if (UpdatePlugin)
             {
-                InitManager.UpdatePlugin();
-                UpdatePlugin = false;
+                InitManager.UpdatePlugin(shouldSave: true);
             }
         };
     }
@@ -185,6 +187,17 @@ internal sealed class TerrainTools : BaseUnityPlugin
             "HoverInfo",
             true,
             "Set to true/enabled to show terrain height when using square terrain tools."
+        );
+
+        placementCheckRadius = Config.BindConfigInOrder(
+            MainSection,
+            nameof(placementCheckRadius),
+            0.9f,
+            "Dy default, when placing a terrain operation Valheim only checks if you are allowed to place it at the center of the operation. " +
+            "AdvancedTerrainModifiers changes this so that the check is performed at the edges of the area the operation applies to, in order to prevent using a large radius to affect regions that you should not be able to. " +
+            "This config setting controls how far along the radius that extra check is performed, so if you set it to 0, then you restore vanilla behaviour.",
+            acceptableValues: new AcceptableValueRange<float>(0f, 1f),
+            synced: true
         );
 
         enableRadiusModifier = Config.BindConfigInOrder(
