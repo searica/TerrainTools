@@ -102,7 +102,8 @@ internal static class RadiusModifier
     ///     Apply changes to radius when it is actually placed. This is to ensure that it has the correct radius
     ///     for finding all of the terrain compilers that it should affect when placed. Still need to modify the
     ///     radius again in TerrainComp.InternalDoOperation since the radius information is not serialized across 
-    ///     the network. The awake method does run for the placement ghost as well.
+    ///     the network. The awake method does run for the placement ghost as well but `m_forceDisableTerrainOps` 
+    ///     is used to avoid altering the placement ghost.
     /// </summary>
     /// <param name="__instance"></param>
     /// <param name="modifier"></param>
@@ -111,7 +112,7 @@ internal static class RadiusModifier
     [HarmonyPatch(typeof(TerrainOp), nameof(TerrainOp.Awake))]
     private static void TerrainOpAwakeModifyRadius(TerrainOp __instance)
     {
-        if (!__instance)
+        if (!__instance || TerrainOp.m_forceDisableTerrainOps)
         {
             return;
         }
@@ -137,7 +138,6 @@ internal static class RadiusModifier
 
     private static void ApplyModifiedRadius(TerrainOp.Settings modifier)
     {
-        if( modifier == null || modifier.IsPrecisionModifier())
         {
             return;
         }
@@ -328,7 +328,7 @@ internal static class RadiusModifier
             return;
         }
 
-        if (!TryGetMaximumRadius(terrainOp, out float radius))
+        if (!TryGetMaximumRadius(terrainOp, out float radius) || !__instance.m_placementGhost.TryGetComponent(out Piece piece))
         {
             return;
         }
