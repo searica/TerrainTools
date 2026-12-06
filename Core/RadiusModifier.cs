@@ -299,19 +299,6 @@ internal static class RadiusModifier
         return maxRadius != 0f;
     }
 
-    /// <summary>
-    ///     Points at the edge of the actual radius of effect for the terrain op (assuming radius = 1)
-    /// </summary>
-    private static readonly List<Vector3> GridPoints = [
-        new(1.0f, 0.0f, 0.0f),
-        new(-1.0f, 0.0f, 0.0f),
-        new(0.0f, 0.0f, 1.0f),
-        new(0.0f, 0.0f, -1.0f),
-        new(0.707f, 0.0f, 0.707f),
-        new(-0.707f, 0.0f, 0.707f),
-        new(0.707f, 0.0f, -0.707f),
-        new(-0.707f, 0.0f, -0.707f),
-    ];
 
 
     /// <summary>
@@ -338,11 +325,30 @@ internal static class RadiusModifier
             return;
         }
 
+        // Walk around the rim of a circle centered where the terrain op is being placed, that
+        // has a radius equal to the area affected by the terrain op. Sample points every ~2m along
+        // the rim of the circle to check if they are allowed to be placed there.
+        if (RadiusToolIsInUse)
+        {
+            // scale is 0 if it hasn't been modified 
+            radius *= lastGhostScale.x; // acount for modified radius
+        }
+
+        int numSteps = Mathf.CeilToInt(Mathf.PI * radius); // every 2m along perimeter
+        float theta = Mathf.Rad2Deg * (2*Mathf.PI / (float)numSteps);
+
+        // create a linear transfrom to rotate theta degrees about the y-axis (up)
+        Matrix4x4 transformMatrix = Matrix4x4.Rotate(Quaternion.AngleAxis(theta, Vector3.up));
+        Vector3 offsetVec = new(radius, 0.0f, 0.0f);
         Vector3 position;
         Heightmap heightmap;
-        foreach (Vector3 offset in GridPoints)
+        
+        for (int i = 0; i <= numSteps; i++)
         {
-            position = terrainOp.gameObject.transform.position + radius*offset;
+            // iteratively applying this makes for sequential rotation all the way around. 
+            offsetVec = transformMatrix.MultiplyVector(offsetVec);
+            position = terrainOp.gameObject.transform.position + offsetVec;
+        
             if (Location.IsInsideNoBuildLocation(position))
             {
                 __instance.m_placementStatus = PlacementStatus.NoBuildZone;
